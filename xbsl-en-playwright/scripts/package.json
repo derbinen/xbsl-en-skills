@@ -1,0 +1,12 @@
+{
+  "name": "xbsl-en-playwright-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Helpers for driving the client of a 1C:Element application; Playwright is taken from the folder the command runs in",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.40"
+  }
+}

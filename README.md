@@ -18,6 +18,7 @@ production Element application (platform 9.2, then 10.0) — not reconstructed f
 | Skill | What it does |
 |-------|--------------|
 | [`xbsl-en-deploy`](xbsl-en-deploy/) | Deploying an Element project to the cloud (1cmycloud) via the console API v2.1: a dependency-free Node.js script packs the sources, lets the console build and number them, updates the application, follows the update task and reports the platform's apply error — plus the operational gotchas learned in production. |
+| [`xbsl-en-playwright`](xbsl-en-playwright/) | Driving an Element application in the browser with Playwright: sign-in to the cloud, `data-testid` of form components, picking values a late server answer can wipe, table cells, lists that draw only what is on screen, the phone layout, the user's interface language; Node.js helpers with no packages of their own, a script for a first look at a page and a read-only smoke scenario to start from. |
 
 ## Install
 
@@ -33,7 +34,8 @@ cp -r xbsl-en-deploy  ~/.claude/skills/
 
 A skill is just a folder with a `SKILL.md` (YAML front-matter + instructions) and
 optional `references/` and `scripts/`. Nothing is compiled. The deploy script needs
-Node.js 20.12 or newer and no packages.
+Node.js 20.12 or newer and no packages; the Playwright helpers need Node.js 20+ and
+`playwright-core` installed in the folder they are run from.
 
 ## Scope
 

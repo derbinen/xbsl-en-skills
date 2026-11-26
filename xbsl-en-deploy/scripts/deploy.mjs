@@ -48,8 +48,9 @@ function usage() {
  * Branch, commit, its subject and whether the working copy differs from it, for the build's
  * record; empty outside a git working copy.
  * @param {string} dir
+ * @param {string[]} packed - every folder that goes into the archive: the project and its libraries
  */
-function gitOf(dir) {
+function gitOf(dir, packed) {
     const git = args => {
         try {
             return execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -62,8 +63,9 @@ function gitOf(dir) {
         branch: git(['rev-parse', '--abbrev-ref', 'HEAD']),
         commit,
         subject: git(['log', '-1', '--format=%s']),
-        // the sources sent are those of the working copy: uncommitted changes make them another
-        modified: Boolean(commit) && git(['status', '--porcelain', '--', '.']) !== '',
+        // the sources sent are those of the working copy: an uncommitted change in the project or in
+        // any library packed with it makes them another
+        modified: Boolean(commit) && git(['status', '--porcelain', '--', ...packed]) !== '',
     };
 }
 
@@ -161,7 +163,7 @@ async function main() {
         clientSecret: process.env.ELEMENT_CLIENT_SECRET,
     });
 
-    const git = gitOf(pack.project.dir);
+    const git = gitOf(pack.project.dir, [pack.project.dir, ...pack.libraries.map(library => library.dir)]);
     const builds = await client.addBuild(projectId, pack.archive, {
         'branch-name': git.branch,
         'commit-id': git.commit,
